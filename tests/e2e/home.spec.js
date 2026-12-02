@@ -53,3 +53,11 @@ test('404 page links back home', async ({ page }) => {
   await page.goto('/404.html');
   await expect(page.getByRole('link', { name: /Back to marc.io.vn/ })).toHaveAttribute('href', '/');
 });
+
+test('favicon and logo load', async ({ page, request }) => {
+  for (const path of ['favicon.ico', 'favicon-32.png', 'icon-192.png', 'apple-touch-icon.png', 'logo-mark.png']) {
+    expect((await request.get(path)).ok(), path).toBe(true);
+  }
+  const loaded = await page.locator('.brand-mark').evaluate((img) => img.complete && img.naturalWidth > 0);
+  expect(loaded).toBe(true);
+});
